@@ -7,7 +7,8 @@ g5 train v1
 ```
 detach so it keeps running
 
-Ctrl+b then d
+`Ctrl+b then d`
+
 Later, to reattach and check logs:
 
 ```bash
