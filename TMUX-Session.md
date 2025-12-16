@@ -5,7 +5,7 @@ tmux new -s proto-train
 # inside tmux
 g5 train v1
 ```
-# detach so it keeps running
+detach so it keeps running
 Ctrl+b then d
 Later, to reattach and check logs:
 
