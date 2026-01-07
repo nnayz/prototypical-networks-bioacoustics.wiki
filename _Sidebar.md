@@ -5,7 +5,7 @@
 * [[V2 Architecture]]
 * [[V1 Results]]
 * [[V2 Results]]
-* [Key difference in results from DCASE2024]()
+* [Key difference in results from DCASE2024](https://github.com/nnayz/uhh_project_dsai/wiki/Key-differences-from-DCASE-2024)
 * [[CLI Guide]]
 * [[Features Pipeline]]
 * [[Metrics Guide]]
