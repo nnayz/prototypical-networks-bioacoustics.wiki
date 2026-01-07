@@ -21,7 +21,7 @@ This project classifies animal sounds (bioacoustics) using **few-shot learning**
 - [[V1 Results]] - V1 performance and screenshots
 - [[V2 Results]] - V2 performance and screenshots
 - [[Metrics Guide]] - Understanding the evaluation metrics
-- [Key Differences from DCASE2024](https://your-homepage-url.com)
+- [Key Differences from DCASE2024](https://github.com/nnayz/uhh_project_dsai/wiki/Key-differences-from-DCASE-2024)
 
 ### 🔧 Technical Details
 - [[Features Pipeline]] - How audio becomes features
