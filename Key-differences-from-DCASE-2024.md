@@ -34,7 +34,8 @@
 
 **Your Metric (from `lightning_module.py`, line 158):**  
 ```python
-acc = (preds == mapped_query_y).float().mean()
+acc = (preds == mapped_query_y).float().mean()```
+
 
 Simple classification accuracy: "Of the query samples, how many did I classify correctly?"
 
