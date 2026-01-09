@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Quick Start]]
+* [[Dataset Info]]
 * [[Architecture Comparison]]
 * [[V1 Architecture]]
 * [[V2 Architecture]]
