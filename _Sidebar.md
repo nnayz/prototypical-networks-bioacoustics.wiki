@@ -1,16 +1,38 @@
-* [[Home]]
-* [[Quick Start]]
-* [[Dataset Info]]
-* [[Architecture Comparison]]
-* [[V1 Architecture]]
-* [[V2 Architecture]]
-* [[V1 Results]]
-* [[V2 Results]]
-* [Key difference in results from DCASE2024](https://github.com/nnayz/uhh_project_dsai/wiki/Key-differences-from-DCASE-2024)
-* [[CLI Guide]]
-* [[Features Pipeline]]
-* [[Metrics Guide]]
-* [[Metrics Explanation F-Score(Dcase)]]
-* [[Prototypical Network]]
-* [Preprocessing of DCASE2024]( https://github.com/nnayz/uhh_project_dsai/wiki/Original-DCASE-Preprocessing-analysis)
-* [Preprocessing of DCASE2024 vs Current Code]( https://github.com/nnayz/uhh_project_dsai/wiki/Detailed-Preprocessing-Analysis-Original-DCASE-vs.-Current-Code)
+## Navigation
+
+### Getting Started
+* [Home](Home)
+* [Installation](Installation)
+* [Dataset Info](Dataset-Info)
+
+### Core Concepts
+* [Task Description](Task-Description)
+* [Prototypical Networks](Prototypical-Networks)
+* [Episodic Training](Episodic-Training)
+* [DCASE Baseline Comparison](DCASE-Baseline-Comparison)
+
+### Implementation
+* [CLI Reference](CLI-Reference)
+* [Configuration](Configuration)
+* [Project Structure](Project-Structure)
+* [Workflow](Workflow)
+
+### Data Processing
+* [Feature Extraction](Feature-Extraction)
+* [Data Loading](Data-Loading)
+* [Annotation Format](Annotation-Format)
+
+### Architectures
+* [Overview](Architecture-Overview)
+* [V1: ResNet Baseline](V1-Architecture)
+* [V2: ResNet + Attention](V2-Architecture)
+* [V3: Audio Transformer](V3-Architecture)
+
+### Training & Evaluation
+* [Training Guide](Training-Guide)
+* [Evaluation Metrics](Evaluation-Metrics)
+* [Post-Processing](Post-Processing)
+
+### Results
+* [Performance Results](Results)
+* [Visualization](Visualization)
