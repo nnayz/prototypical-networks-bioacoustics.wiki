@@ -1,288 +1,201 @@
 # Results
 
-This page presents performance results for the three architectures (V1, V2, V3) on the validation and evaluation datasets.
+This page presents performance results for the trained models on the validation dataset (ME, PB, PB24).
 
-**Note**: This page contains placeholder sections. Actual results to be added after training experiments.
+## Experiment Naming Convention
 
-## Validation Set Performance
+Experiments follow this naming pattern: `{arch}-{features}-[neg-contrast]-[monitor]`
 
-Performance on the validation subset (ME, PB, PB24):
+- **arch**: Architecture version (v1, v2)
+- **features**: Feature type (logmel, pcen)
+- **neg-contrast**: If present, negative contrast loss was used
+- **monitor**: Model selection criterion
+  - `-f`: Best model selected by validation F-measure
+  - (no suffix): Best model selected by validation accuracy
 
-### Summary Table
+**Training Note**: All experiments were run with two checkpoints saved during training.
 
-| Architecture | F1-Score | Precision | Recall | Parameters | Training Time |
-|-------------|----------|-----------|--------|------------|---------------|
-| **V1 (ResNet Baseline)** | TBD | TBD | TBD | ~0.5M | ~3-4h |
-| **V2 (ResNet + Attention)** | TBD | TBD | TBD | ~3M | ~4-5h |
-| **V3 (Transformer)** | TBD | TBD | TBD | ~5M | ~5-6h |
+## Validation Set Performance (DCASE Evaluation)
 
-*TBD = To Be Determined (results to be added after training)*
-
-### Per-Folder Performance
-
-#### ME (Folder 1)
-
-| Architecture | F1 | Precision | Recall | Notes |
-|-------------|-----|-----------|--------|-------|
-| V1 | TBD | TBD | TBD | - |
-| V2 | TBD | TBD | TBD | - |
-| V3 | TBD | TBD | TBD | - |
-
-#### PB (Folder 2)
-
-| Architecture | F1 | Precision | Recall | Notes |
-|-------------|-----|-----------|--------|-------|
-| V1 | TBD | TBD | TBD | - |
-| V2 | TBD | TBD | TBD | - |
-| V3 | TBD | TBD | TBD | - |
-
-#### PB24 (Folder 3)
-
-| Architecture | F1 | Precision | Recall | Notes |
-|-------------|-----|-----------|--------|-------|
-| V1 | TBD | TBD | TBD | - |
-| V2 | TBD | TBD | TBD | - |
-| V3 | TBD | TBD | TBD | - |
-
-## Evaluation Set Performance
-
-Performance on the evaluation subset (HB, PW, RD):
+Performance on the validation subset (ME, PB, PB24) using DCASE-style segment-based evaluation at threshold 0.5.
 
 ### Summary Table
 
-| Architecture | F1-Score | Precision | Recall | Notes |
-|-------------|----------|-----------|--------|-------|
-| **V1** | TBD | TBD | TBD | - |
-| **V2** | TBD | TBD | TBD | - |
-| **V3** | TBD | TBD | TBD | - |
+| Experiment | F1-Score | Precision | Recall | Best Epoch | Monitor |
+|------------|----------|-----------|--------|------------|---------|
+| **v1-logmel-f** | 40.49 | 39.21% | 41.85% | 1 | F-measure |
+| **v1-logmel-neg-contrast** | 34.53 | 31.19% | 38.68% | 11 | Accuracy |
+| **v1-logmel-neg-contrast-f** | 34.62 | 26.89% | 48.55% | 7 | F-measure |
+| **v1-pcen-f** | 40.22 | 36.69% | 44.49% | 20 | F-measure |
+| **v1-pcen-neg-contrast-f** | 34.20 | 25.54% | 51.74% | 15 | F-measure |
+| **v2-logmel-neg-contrast-f** | 2.05 | 1.06% | 35.82% | 18 | F-measure |
+
+### Best Model: v1-logmel-f
+
+The **v1-logmel-f** experiment achieved the best overall F1-score (40.49) at epoch 1.
 
 ### Per-Folder Performance
 
-#### HB (Folder 1)
+#### v1-logmel-f (Best Model)
 
-| Architecture | F1 | Precision | Recall | Notes |
-|-------------|-----|-----------|--------|-------|
-| V1 | TBD | TBD | TBD | - |
-| V2 | TBD | TBD | TBD | - |
-| V3 | TBD | TBD | TBD | - |
+| Folder | F1-Score | Precision | Recall |
+|--------|----------|-----------|--------|
+| ME | 74.55% | 70.69% | 78.85% |
+| PB | 32.02% | 29.35% | 35.22% |
+| PB24 | 33.96% | 35.36% | 32.67% |
 
-#### PW (Folder 2)
+#### v1-pcen-f
 
-| Architecture | F1 | Precision | Recall | Notes |
-|-------------|-----|-----------|--------|-------|
-| V1 | TBD | TBD | TBD | - |
-| V2 | TBD | TBD | TBD | - |
-| V3 | TBD | TBD | TBD | - |
+| Folder | F1-Score | Precision | Recall |
+|--------|----------|-----------|--------|
+| ME | 54.86% | 39.02% | 92.31% |
+| PB | 36.23% | 30.63% | 44.35% |
+| PB24 | 34.77% | 42.58% | 29.37% |
 
-#### RD (Folder 3)
+#### v1-logmel-neg-contrast
 
-| Architecture | F1 | Precision | Recall | Notes |
-|-------------|-----|-----------|--------|-------|
-| V1 | TBD | TBD | TBD | - |
-| V2 | TBD | TBD | TBD | - |
-| V3 | TBD | TBD | TBD | - |
+| Folder | F1-Score | Precision | Recall |
+|--------|----------|-----------|--------|
+| ME | 56.67% | 39.84% | 98.08% |
+| PB | 27.27% | 22.81% | 33.91% |
+| PB24 | 30.71% | 36.70% | 26.40% |
 
-## Training Curves
+#### v1-logmel-neg-contrast-f
 
-### V1 Training
+| Folder | F1-Score | Precision | Recall |
+|--------|----------|-----------|--------|
+| ME | 54.05% | 37.59% | 96.15% |
+| PB | 32.65% | 28.48% | 38.26% |
+| PB24 | 26.64% | 20.07% | 39.60% |
 
-**Placeholder for V1 training curves:**
-- Loss vs Epoch
-- Accuracy vs Epoch
-- Learning rate schedule
+#### v1-pcen-neg-contrast-f
 
-*Curves to be added after training*
+| Folder | F1-Score | Precision | Recall |
+|--------|----------|-----------|--------|
+| ME | 29.70% | 17.63% | 94.23% |
+| PB | 34.83% | 28.15% | 45.65% |
+| PB24 | 39.47% | 39.67% | 39.27% |
 
-### V2 Training
+#### v2-logmel-neg-contrast-f
 
-**Placeholder for V2 training curves:**
-- Loss vs Epoch (with augmentation impact)
-- Accuracy vs Epoch
-- Attention weight evolution
+| Folder | F1-Score | Precision | Recall |
+|--------|----------|-----------|--------|
+| ME | 12.83% | 7.11% | 65.38% |
+| PB | 0.98% | 0.50% | 31.30% |
+| PB24 | 2.78% | 1.46% | 27.39% |
 
-*Curves to be added after training*
+## Episodic Training Metrics
 
-### V3 Training
+These metrics are from the episodic validation during training (different from DCASE evaluation).
 
-**Placeholder for V3 training curves:**
-- Loss vs Epoch (with warmup)
-- Accuracy vs Epoch
-- Attention map visualization
-
-*Curves to be added after training*
+| Experiment | Best Val F-measure | Best Val Acc | Final Val Acc | Final Train Acc |
+|------------|-------------------|--------------|---------------|-----------------|
+| v1-logmel-f | 46.49 | 93.15% | 93.15% | 98.19% |
+| v1-logmel-neg-contrast | 39.75 | 74.90% | 72.88% | 98.04% |
+| v1-logmel-neg-contrast-f | 47.53 | 71.11% | 71.11% | 97.23% |
+| v1-pcen-f | 52.28 | 49.24% | 49.24% | 99.04% |
+| v1-pcen-neg-contrast-f | 47.67 | 45.27% | 45.27% | 97.30% |
+| v2-logmel-neg-contrast-f | 14.31 | 31.73% | 31.73% | 89.56% |
 
 ## Feature Comparison
 
-### Logmel vs PCEN
+### Logmel vs PCEN (V1 Architecture)
 
-| Feature Type | V1 F1 | V2 F1 | V3 F1 | Notes |
-|-------------|-------|-------|-------|-------|
-| **Logmel** | TBD | TBD | TBD | - |
-| **PCEN** | TBD | TBD | TBD | - |
+| Feature Type | F1-Score | Precision | Recall | Notes |
+|-------------|----------|-----------|--------|-------|
+| **Logmel** (v1-logmel-f) | 40.49 | 39.21% | 41.85% | Best overall F1 |
+| **PCEN** (v1-pcen-f) | 40.22 | 36.69% | 44.49% | Comparable F1, higher recall |
 
-*Results to be added after feature ablation study*
+Both feature types achieve similar F1-scores with Logmel having slightly higher precision and PCEN having higher recall.
 
-## Hyperparameter Sensitivity
+### Impact of Negative Contrast Loss
 
-### Learning Rate
+| Configuration | F1-Score | Precision | Recall | Notes |
+|--------------|----------|-----------|--------|-------|
+| v1-logmel-f (no neg contrast) | 40.49 | 39.21% | 41.85% | Best |
+| v1-logmel-neg-contrast-f (with neg contrast) | 34.62 | 26.89% | 48.55% | -5.87 F1 |
+| v1-pcen-f (no neg contrast) | 40.22 | 36.69% | 44.49% | Best PCEN |
+| v1-pcen-neg-contrast-f (with neg contrast) | 34.20 | 25.54% | 51.74% | -6.02 F1 |
 
-| LR | V1 F1 | V2 F1 | V3 F1 |
-|----|-------|-------|-------|
-| 0.0005 | TBD | TBD | TBD |
-| 0.001 | TBD | TBD | TBD |
-| 0.002 | TBD | TBD | TBD |
+**Finding**: Adding negative contrast loss increases recall but significantly decreases precision, leading to a net decrease in F1-score.
 
-### Episode Configuration
+## Architecture Comparison
 
-| k_way | n_shot | V1 F1 | V2 F1 | V3 F1 |
-|-------|--------|-------|-------|-------|
-| 5 | 5 | TBD | TBD | TBD |
-| 10 | 5 | TBD | TBD | TBD |
-| 15 | 5 | TBD | TBD | TBD |
+| Architecture | Best F1 | Experiment | Notes |
+|-------------|---------|------------|-------|
+| **V1** | 40.49 | v1-logmel-f | Best performing |
+| **V2** | 2.05 | v2-logmel-neg-contrast-f | Very poor performance |
 
-## Post-Processing Impact
-
-### V1 Post-Processing
-
-| Method | F1 (Raw) | F1 (Post-Processed) | Improvement |
-|--------|----------|---------------------|-------------|
-| Baseline | TBD | TBD | TBD |
-| Duration Filter | TBD | TBD | TBD |
-| Event Merging | TBD | TBD | TBD |
-| Combined | TBD | TBD | TBD |
-
-### V2 Post-Processing
-
-| Method | F1 (Raw) | F1 (Post-Processed) | Improvement |
-|--------|----------|---------------------|-------------|
-| Baseline | TBD | TBD | TBD |
-| Combined | TBD | TBD | TBD |
-
-## Ablation Studies
-
-### V2 Attention Ablation
-
-| Configuration | F1 | Notes |
-|--------------|-----|-------|
-| Full (Channel + Temporal) | TBD | - |
-| Channel Only | TBD | - |
-| Temporal Only | TBD | - |
-| No Attention | TBD | - |
-
-### V2 Augmentation Ablation
-
-| Augmentation | F1 | Notes |
-|-------------|-----|-------|
-| Full (SpecAug + Noise) | TBD | - |
-| SpecAugment Only | TBD | - |
-| Noise Only | TBD | - |
-| No Augmentation | TBD | - |
-
-### V3 Pooling Ablation
-
-| Pooling Strategy | F1 | Notes |
-|-----------------|-----|-------|
-| CLS Token | TBD | - |
-| Mean Pooling | TBD | - |
-
-## Model Size vs Performance
-
-| Architecture | Parameters | FLOPs | Memory (GB) | F1-Score | Training Time |
-|-------------|-----------|-------|-------------|----------|---------------|
-| V1 | 0.5M | 240M | 2 | TBD | ~3-4h |
-| V2 | 3M | 300M | 4 | TBD | ~4-5h |
-| V3 | 5M | 1.1B | 6 | TBD | ~5-6h |
+**Finding**: V2 architecture shows significant training difficulties on this task and fails to achieve reasonable performance.
 
 ## Convergence Speed
 
-### Epochs to Best Validation Accuracy
+| Experiment | Epochs to Best | Best Val F-measure | Final Epoch |
+|------------|---------------|-------------------|-------------|
+| v1-logmel-f | 1 | 46.49 | 12 |
+| v1-logmel-neg-contrast | 11 | - (acc monitor) | 22 |
+| v1-logmel-neg-contrast-f | 7 | 47.53 | 18 |
+| v1-pcen-f | 20 | 52.28 | 31 |
+| v1-pcen-neg-contrast-f | 15 | 47.67 | 26 |
+| v2-logmel-neg-contrast-f | 18 | 14.31 | 29 |
 
-| Architecture | Epochs to Best | Best Val Acc | Final Val Acc |
-|-------------|---------------|-------------|---------------|
-| V1 | TBD | TBD | TBD |
-| V2 | TBD | TBD | TBD |
-| V3 | TBD | TBD | TBD |
-
-## Error Analysis
-
-### Common Failure Cases
-
-**Placeholder for error analysis:**
-
-1. **False Positives**
-   - Background noise misclassified as calls
-   - Examples: [TBD]
-
-2. **False Negatives**
-   - Missed faint vocalizations
-   - Examples: [TBD]
-
-3. **Boundary Errors**
-   - Onset/offset time mismatches
-   - Examples: [TBD]
-
-*Detailed analysis to be added after evaluation*
-
-## Comparison with DCASE Baseline
-
-### Our Implementation vs Official Baseline
-
-| Metric | DCASE Baseline | Our V1 | Our V2 | Our V3 |
-|--------|---------------|--------|--------|--------|
-| F1 (Val) | ~0.50-0.55 | TBD | TBD | TBD |
-| Parameters | ~0.1M | 0.5M | 3M | 5M |
-| Training Time | ~2-3h | ~3-4h | ~4-5h | ~5-6h |
-
-**Note**: Direct comparison is difficult due to different validation sets (we use ME, PB, PB24 subset).
+**Finding**: v1-logmel-f converges very quickly (best at epoch 1), while PCEN models require more epochs to converge.
 
 ## Key Findings
 
-**Placeholder for key findings:**
+1. **Best Architecture**: V1 (ResNet Baseline)
+   - Best F1-Score: 40.49 (v1-logmel-f)
+   - Simple architecture outperforms more complex V2
 
-1. **Best Architecture**: [TBD after experiments]
-   - F1-Score: [TBD]
-   - Trade-offs: [TBD]
+2. **Feature Type**: Logmel vs PCEN perform similarly
+   - Logmel: 40.49 F1 (higher precision)
+   - PCEN: 40.22 F1 (higher recall)
+   - Both are viable choices
 
-2. **Feature Type**: [TBD]
-   - Logmel vs PCEN: [TBD]
+3. **Negative Contrast Loss**: Hurts performance
+   - Reduces F1 by ~6 points
+   - Increases recall but severely hurts precision
+   - Not recommended for this task
 
-3. **Post-Processing Impact**: [TBD]
-   - F1 improvement: [TBD]
+4. **V2 Architecture**: Fails to converge properly
+   - Achieves only 2.05 F1
+   - May need hyperparameter tuning or architecture adjustments
 
-4. **Training Insights**: [TBD]
-   - Convergence: [TBD]
-   - Overfitting: [TBD]
+5. **Training Insights**:
+   - v1-logmel-f: Best model at epoch 1 (fast convergence)
+   - PCEN models need more epochs to converge (15-20 epochs)
+   - All V1 models show high training accuracy (~97-99%)
 
-*Findings to be documented after completing all experiments*
+6. **Per-Folder Observations**:
+   - ME folder shows highest F1 across all models
+   - PB and PB24 folders are more challenging
+   - Models with negative contrast show very high recall on ME (>90%) but poor precision
 
 ## Reproducing Results
 
-### V1 Best Configuration
+### V1 Best Configuration (Logmel)
 
 ```bash
-# To be filled in with best hyperparameters
-g5 train v1 --exp-name v1_best \
-    arch.training.learning_rate=TBD \
-    train_param.k_way=TBD \
-    features.feature_types=TBD
+g5 train v1 --exp-name v1-logmel-f \
+    features.feature_types=logmel \
+    arch.training.monitor=val/fmeasure
 ```
 
-### V2 Best Configuration
+### V1 PCEN Configuration
 
 ```bash
-# To be filled in with best hyperparameters
-g5 train v2 --exp-name v2_best \
-    arch.training.learning_rate=TBD \
-    arch.augmentation.enabled=true
+g5 train v1 --exp-name v1-pcen-f \
+    features.feature_types=pcen \
+    arch.training.monitor=val/fmeasure
 ```
 
-### V3 Best Configuration
+### V1 with Negative Contrast
 
 ```bash
-# To be filled in with best hyperparameters
-g5 train v3 --exp-name v3_best \
-    arch.training.learning_rate=TBD \
-    arch.training.warmup_epochs=TBD
+g5 train v1 --exp-name v1-logmel-neg-contrast-f \
+    features.feature_types=logmel \
+    arch.training.negative_contrast=true \
+    arch.training.monitor=val/fmeasure
 ```
 
 ## MLflow Experiment Tracking
@@ -297,11 +210,10 @@ mlflow ui --backend-store-uri outputs/mlflow_experiments/
 ```
 
 **Tracked Metrics**:
-- train_loss, train_acc
-- val_loss, val_acc
-- test_f1, test_precision, test_recall
-- Learning rate
-- Epoch time
+- train/loss, train/acc
+- val/loss, val/acc, val/fmeasure
+- Learning rate (lr)
+- Per-epoch checkpoints and evaluations
 
 ## Related Pages
 
@@ -313,4 +225,4 @@ mlflow ui --backend-store-uri outputs/mlflow_experiments/
 
 ---
 
-*This page will be updated with actual results after completing training and evaluation experiments. Placeholder sections marked with "TBD" indicate where data should be added.*
+*Results last updated: January 2026. Experiments tracked in `outputs/mlflow_experiments/`.*
