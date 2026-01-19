@@ -24,17 +24,23 @@ Performance on the validation subset (ME, PB, PB24) using DCASE-style segment-ba
 
 | Experiment | F1-Score | Precision | Recall | Best Epoch | Monitor |
 |------------|----------|-----------|--------|------------|---------|
-| **v1-pcen-neg-csv-f** | **47.64** | **52.04%** | 43.93% | 15 | F-measure |
-| **v1-logmel-f** | 40.49 | 39.21% | 41.85% | 1 | F-measure |
+| **v1-pcen-neg-csv-kway-15-f** | **48.93** | **57.88%** | 42.37% | 10 | F-measure |
+| v1-pcen-neg-csv-f | 47.64 | 52.04% | 43.93% | 15 | F-measure |
+| v1-logmel-f | 40.49 | 39.21% | 41.85% | 1 | F-measure |
 | **v1-pcen-f** | 40.22 | 36.69% | 44.49% | 20 | F-measure |
 | **v1-logmel-neg-contrast** | 34.53 | 31.19% | 38.68% | 11 | Accuracy |
 | **v1-logmel-neg-contrast-f** | 34.62 | 26.89% | 48.55% | 7 | F-measure |
 | **v1-pcen-neg-contrast-f** | 34.20 | 25.54% | 51.74% | 15 | F-measure |
 | **v2-logmel-neg-contrast-f** | 2.05 | 1.06% | 35.82% | 18 | F-measure |
 
-### Best Model: v1-pcen-neg-csv-f
+### Best Model: v1-pcen-neg-csv-kway-15-f
 
-The **v1-pcen-neg-csv-f** experiment achieved the best overall F1-score (47.64) at epoch 15, using PCEN features and CSV NEG annotations for negative sampling.
+The **v1-pcen-neg-csv-kway-15-f** experiment achieved the best overall F1-score (48.93) at epoch 10, using:
+- PCEN features
+- CSV NEG annotations for negative sampling
+- k_way=15 (increased from default 10)
+
+This represents a +1.29 F1 improvement over v1-pcen-neg-csv-f (k_way=10), with notably higher precision (57.88% vs 52.04%).
 
 ### Per-Folder Performance
 
@@ -159,43 +165,61 @@ The CSV NEG annotations provide cleaner, more reliable negative samples compared
 
 ## Key Findings
 
-1. **Best Configuration**: V1 + PCEN + CSV NEG Annotations
-   - Best F1-Score: **47.64** (v1-pcen-neg-csv-f)
-   - +7.42 F1 improvement over gap-based negatives
-   - Highest precision (52.04%) among all experiments
+1. **Best Configuration**: V1 + PCEN + CSV NEG + k_way=15
+   - Best F1-Score: **48.93** (v1-pcen-neg-csv-kway-15-f)
+   - Highest precision: **57.88%**
+   - Best epoch: 10
 
-2. **CSV NEG Annotations**: Major performance boost
+2. **Increasing k_way**: Further improvement
+   - k_way=15 vs k_way=10: +1.29 F1 (48.93 vs 47.64)
+   - Precision improved significantly: 57.88% vs 52.04%
+   - Harder training episodes lead to better generalization
+
+3. **CSV NEG Annotations**: Major performance boost
    - Using explicit NEG annotations instead of gap-based extraction is highly beneficial
    - Provides cleaner negative samples for training
    - Significantly improves precision without sacrificing recall
+   - +7.42 F1 improvement over gap-based negatives (v1-pcen-f)
 
-3. **Feature Type**: PCEN outperforms Logmel (with CSV NEG)
-   - PCEN + CSV NEG: 47.64 F1 (best)
+4. **Feature Type**: PCEN outperforms Logmel (with CSV NEG)
+   - PCEN + CSV NEG + k_way=15: 48.93 F1 (best)
+   - PCEN + CSV NEG + k_way=10: 47.64 F1
    - Logmel: 40.49 F1
    - PCEN benefits more from quality negative samples
 
-4. **Negative Contrast Loss**: Hurts performance
+5. **Negative Contrast Loss**: Hurts performance
    - Reduces F1 by ~6 points
    - Increases recall but severely hurts precision
    - Not recommended for this task
 
-5. **V2 Architecture**: Fails to converge properly
+6. **V2 Architecture**: Fails to converge properly
    - Achieves only 2.05 F1
    - May need hyperparameter tuning or architecture adjustments
 
-6. **Training Insights**:
-   - v1-pcen-neg-csv-f: Best model at epoch 15
-   - PCEN models need more epochs to converge (15-20 epochs)
+7. **Training Insights**:
+   - v1-pcen-neg-csv-kway-15-f: Best model at epoch 10
+   - Higher k_way leads to faster convergence (epoch 10 vs 15)
    - All V1 models show high training accuracy (~97-99%)
 
-7. **Per-Folder Observations**:
+8. **Per-Folder Observations**:
    - ME folder shows highest F1 across all models
    - PB and PB24 folders are more challenging
    - Models with negative contrast show very high recall on ME (>90%) but poor precision
 
 ## Reproducing Results
 
-### V1 Best Configuration (PCEN + CSV NEG)
+### V1 Best Configuration (PCEN + CSV NEG + k_way=15)
+
+```bash
+g5 train v1 --exp-name v1-pcen-neg-csv-kway-15-f \
+    features.feature_types=pcen \
+    train_param.use_csv_neg_annotations=true \
+    train_param.k_way=15 \
+    checkpoint.monitor=val/fmeasure \
+    checkpoint.mode=max
+```
+
+### V1 with k_way=10 (Previous Best)
 
 ```bash
 g5 train v1 --exp-name v1-pcen-neg-csv-f \
@@ -258,4 +282,4 @@ mlflow ui --backend-store-uri outputs/mlflow_experiments/
 
 ---
 
-*Results last updated: January 2026. Best model: v1-pcen-neg-csv-f (F1: 47.64). Experiments tracked in `outputs/mlflow_experiments/`.*
+*Results last updated: January 2026. Best model: v1-pcen-neg-csv-kway-15-f (F1: 48.93). Experiments tracked in `outputs/mlflow_experiments/`.*
