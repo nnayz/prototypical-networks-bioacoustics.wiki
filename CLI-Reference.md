@@ -39,7 +39,7 @@ g5 train [ARCH] [OPTIONS] [OVERRIDES...]
 
 | Argument | Description | Options | Default |
 |----------|-------------|---------|---------|
-| `ARCH` | Architecture to use | `v1`, `v2`, `v3` | `v1` |
+| `ARCH` | Architecture to use | `v1`, `v2`, `v3`, `v4` | `v1` |
 | `OVERRIDES` | Hydra config overrides | Any config path | - |
 
 ### Options
@@ -59,6 +59,9 @@ g5 train v2 --exp-name v2_experiment
 
 # Train V3 architecture
 g5 train v3 --exp-name v3_experiment
+
+# Train V4 architecture (EfficientNet-B1)
+g5 train v4 --exp-name v4_experiment
 
 # Override hyperparameters
 g5 train v1 --exp-name custom_lr \
@@ -86,7 +89,7 @@ g5 train v1 --exp-name pcen_features \
 
 | Override Path | Description | Default |
 |---------------|-------------|---------|
-| `arch.training.max_epochs` | Maximum training epochs | 200 (V1), 50 (V2/V3) |
+| `arch.training.max_epochs` | Maximum training epochs | 200 (V1/V4), 50 (V2/V3) |
 | `arch.training.learning_rate` | Learning rate | 0.001 |
 | `arch.training.weight_decay` | Weight decay (L2 regularization) | 1e-4 |
 | `train_param.k_way` | N-way (classes per episode) | 10 |
@@ -154,6 +157,9 @@ g5 test outputs/mlflow_experiments/my_experiment/checkpoints/v1_050_0.8500.ckpt
 
 # Test V2 checkpoint
 g5 test outputs/mlflow_experiments/v2_exp/checkpoints/last.ckpt --arch v2
+
+# Test V4 checkpoint
+g5 test outputs/mlflow_experiments/v4_exp/checkpoints/last.ckpt --arch v4
 
 # Test with custom episode config
 g5 test outputs/mlflow_experiments/my_experiment/checkpoints/last.ckpt \
@@ -455,8 +461,9 @@ pip install -e .
 # Reduce episodes per epoch
 g5 train v1 --exp-name my_experiment train_param.num_episodes=500
 
-# Use V1 instead of V2/V3 (smaller model)
+# Use V1 or V4 instead of V2/V3 (smaller models)
 g5 train v1 --exp-name my_experiment
+g5 train v4 --exp-name my_experiment
 ```
 
 ### Missing features

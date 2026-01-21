@@ -127,6 +127,9 @@ g5 train v1 --exp-name custom_exp \
 # Training with V2 (enhanced architecture)
 g5 train v2 --exp-name v2_experiment
 
+# Training with V4 (EfficientNet-B1)
+g5 train v4 --exp-name v4_experiment
+
 # Training with PCEN features
 g5 train v1 --exp-name pcen_exp \
     features.feature_types=pcen
@@ -136,6 +139,7 @@ g5 train v1 --exp-name pcen_exp \
 - V1: ~3-4 hours (200 epochs)
 - V2: ~4-5 hours (50 epochs)
 - V3: ~5-6 hours (50 epochs)
+- V4: ~2-3 hours (200 epochs)
 
 → **[Training Guide](Training-Guide)** for detailed training instructions
 
@@ -265,6 +269,7 @@ g5 train v1 --exp-name lr_0.002 arch.training.learning_rate=0.002
 g5 train v1 --exp-name v1_baseline
 g5 train v2 --exp-name v2_enhanced
 g5 train v3 --exp-name v3_transformer
+g5 train v4 --exp-name v4_efficientnet
 
 # Compare results in MLflow
 ```
@@ -313,16 +318,17 @@ g5 evaluate --pred predictions.csv --dataset val
 Compare all architectures:
 
 ```bash
-# Train V1, V2, V3 in parallel (separate terminals or tmux)
+# Train V1, V2, V3, V4 in parallel (separate terminals or tmux)
 g5 train v1 --exp-name arch_v1
 g5 train v2 --exp-name arch_v2
 g5 train v3 --exp-name arch_v3
+g5 train v4 --exp-name arch_v4
 
 # Compare in MLflow UI
 mlflow ui --backend-store-uri outputs/mlflow_experiments/
 
 # Test all
-for exp in arch_v1 arch_v2 arch_v3; do
+for exp in arch_v1 arch_v2 arch_v3 arch_v4; do
     g5 test outputs/mlflow_experiments/${exp}/checkpoints/last.ckpt
 done
 ```
@@ -415,6 +421,7 @@ g5 train v1 --exp-name test train_param.num_episodes=500
 
 # Use smaller architecture
 g5 train v1 --exp-name test  # Instead of V2/V3
+g5 train v4 --exp-name test  # V4 is also memory efficient
 
 # Reduce batch size implicitly via k_way
 g5 train v1 --exp-name test train_param.k_way=5
@@ -464,7 +471,7 @@ Typical project timeline:
 | Feature extraction | 30 min | One-time process |
 | First training (V1) | 3-4 hours | Baseline model |
 | Hyperparameter search | 1-2 days | Multiple runs |
-| Architecture comparison | 2-3 days | V1, V2, V3 |
+| Architecture comparison | 2-3 days | V1, V2, V3, V4 |
 | Analysis & reporting | 1 day | Results, visualizations |
 | **Total** | ~4-5 days | For complete project |
 

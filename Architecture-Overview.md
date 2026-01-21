@@ -1,21 +1,22 @@
 # Architecture Overview
 
-This page compares the three model architectures (V1, V2, V3) implemented in this project.
+This page compares the four model architectures (V1, V2, V3, V4) implemented in this project.
 
 ## Quick Comparison
 
-| Feature | V1: ResNet Baseline | V2: ResNet + Attention | V3: Audio Transformer |
-|---------|-------------------|----------------------|---------------------|
-| **Encoder Type** | Simple ResNet | ResNet + Attention | Transformer (AST) |
-| **Embedding Dim** | 2048 | 1024 | 384 |
-| **Distance Metric** | Euclidean (fixed) | Learnable MLP | Euclidean (fixed) |
-| **Attention** | None | Channel + Temporal | Multi-head Self-Attention |
-| **Pooling** | Adaptive Average | Dual (GAP + GMP) | CLS token or Mean |
-| **Augmentation** | None | SpecAugment + Noise | None |
-| **Parameters** | ~0.5M | ~3M | ~5M |
-| **Training Epochs** | 200 | 50 | 50 |
-| **Training Time** | ~3-4 hours | ~4-5 hours | ~5-6 hours |
-| **Use Case** | Baseline, fast experiments | Best performance | Research, exploration |
+| Feature | V1: ResNet Baseline | V2: ResNet + Attention | V3: Audio Transformer | V4: EfficientNet-B1 |
+|---------|-------------------|----------------------|---------------------|---------------------|
+| **Encoder Type** | Simple ResNet | ResNet + Attention | Transformer (AST) | EfficientNet-B1 (pretrained) |
+| **Embedding Dim** | 2048 | 1024 | 384 | 2048 |
+| **Distance Metric** | Euclidean (fixed) | Learnable MLP | Euclidean (fixed) | Euclidean (fixed) |
+| **Attention** | None | Channel + Temporal | Multi-head Self-Attention | Built-in SE blocks |
+| **Pooling** | Adaptive Average | Dual (GAP + GMP) | CLS token or Mean | Global Average |
+| **Augmentation** | None | SpecAugment + Noise | None | None |
+| **Pretraining** | None | None | None | ImageNet |
+| **Parameters** | ~0.5M | ~3M | ~5M | ~8M |
+| **Training Epochs** | 200 | 50 | 50 | 200 |
+| **Training Time** | ~3-4 hours | ~4-5 hours | ~5-6 hours | ~2-3 hours |
+| **Use Case** | Baseline, fast experiments | Best performance | Research, exploration | Efficient pretrained encoder |
 
 ## Architecture Details
 
@@ -152,6 +153,51 @@ Extract CLS token (or mean pooling)
 
 → **[V3 Architecture](V3-Architecture)** for detailed explanation
 
+### V4: EfficientNet-B1
+
+**Purpose**: Leverage EfficientNet's compound scaling and ImageNet pretraining
+
+**Architecture**:
+```
+Input (128 mels × T frames)
+  ↓
+Reshape: (B, 1, T, 128)
+  ↓
+Replicate to 3 channels: (B, 3, T, 128)
+  ↓
+EfficientNet-B1 Backbone:
+  - MBConv blocks (Mobile Inverted Bottleneck)
+  - Squeeze-and-Excitation attention
+  - Compound scaling (depth/width/resolution)
+  ↓
+Global Average Pooling
+  ↓
+Linear Projection (1280 → 2048)
+  ↓
+2048-dim embedding
+```
+
+**Key Features**:
+- **EfficientNet-B1**: ImageNet pretrained encoder
+- **Compound Scaling**: Balances depth, width, and resolution
+- **SE Attention**: Built-in Squeeze-and-Excitation blocks
+- **Global Pooling**: Handles variable-length inputs
+- **Same Training Setup**: Identical to best V1 (k-way=15, PCEN, CSV negatives)
+
+**Strengths**:
+- ✅ ImageNet pretraining for better initialization
+- ✅ Parameter efficient (compound scaling)
+- ✅ Built-in attention mechanisms
+- ✅ Fast training (~2-3 hours)
+- ✅ Memory efficient (~3GB)
+
+**Weaknesses**:
+- ❌ More parameters (~8M)
+- ❌ Domain mismatch (ImageNet → spectrograms)
+- ❌ Requires input adaptation (1→3 channels)
+
+→ **[V4 Architecture](V4-Architecture)** for detailed explanation
+
 ## Choosing an Architecture
 
 ### Use V1 If:
@@ -187,29 +233,43 @@ g5 train v2 --exp-name best_performance
 g5 train v3 --exp-name transformer_exp
 ```
 
+### Use V4 If:
+- 🎯 You want **pretrained encoder** benefits
+- 🎯 You have **moderate compute** resources (8GB GPU)
+- 🎯 You want **parameter efficiency**
+- 🎯 You prefer **V1's training setup** with better encoder
+
+**Example**:
+```bash
+g5 train v4 --exp-name efficientnet_exp
+```
+
+**Note**: V4 outputs (checkpoints, MLflow runs) are stored in `/data/msc-proj/weights/` directory.
+
 ## Performance Comparison
 
 ### Expected Metrics
 
 Based on typical training runs:
 
-| Metric | V1 | V2 | V3 |
-|--------|----|----|-----|
-| **Validation F1** | ~45-50% | ~40-45% | ~35-40% |
-| **Training Stability** | High | Medium | Medium |
-| **Convergence Speed** | Fast (200 epochs) | Fast (50 epochs) | Slow (50+ epochs) |
-| **Memory Usage** | Low (~2GB) | Medium (~4GB) | High (~6GB) |
+| Metric | V1 | V2 | V3 | V4 |
+|--------|----|----|-----|-----|
+| **Validation F1** | ~45-50% | ~40-45% | ~35-40% | Target: >48.925% |
+| **Training Stability** | High | Medium | Medium | High |
+| **Convergence Speed** | Fast (200 epochs) | Fast (50 epochs) | Slow (50+ epochs) | Fast (200 epochs) |
+| **Memory Usage** | Low (~2GB) | Medium (~4GB) | High (~6GB) | Medium (~3GB) |
 
-**Note**: These are approximate values on our dataset subset. Actual performance depends on hyperparameters and training configuration.
+**Note**: These are approximate values on our dataset subset. Actual performance depends on hyperparameters and training configuration. V4 uses same training setup as best V1 (k-way=15, PCEN, CSV negatives).
 
 ### Training Time Comparison
 
-On a typical GPU (e.g., NVIDIA RTX 3090):
+On a typical GPU (e.g., NVIDIA RTX 3070, 8GB):
 
 ```
 V1: ~3-4 hours  (200 epochs × 2000 episodes)
 V2: ~4-5 hours  (50 epochs × 2000 episodes)
 V3: ~5-6 hours  (50 epochs × 2000 episodes)
+V4: ~2-3 hours  (200 epochs × 2000 episodes)
 ```
 
 ## Architectural Design Patterns
@@ -358,6 +418,12 @@ class LearnableDistanceMetric(nn.Module):
 - Activations: ~3GB (transformer)
 - **Total**: ~6GB VRAM
 
+**V4**:
+- Model: ~8M params → ~32MB (pretrained EfficientNet-B1)
+- Batch: Same as V1 (k=15, n=5, q=5): 150 spectrograms → ~75MB
+- Activations: ~1.5GB (EfficientNet feature maps)
+- **Total**: ~3GB VRAM
+
 ### CPU Requirements
 
 - **Workers**: 4-8 (for data loading)
@@ -420,6 +486,23 @@ arch:
     warmup_epochs: 5
 ```
 
+### V4 Configuration
+
+```yaml
+arch:
+  name: v4
+  model:
+    encoder_model_name: efficientnet-b1
+    embedding_dim: 2048
+    distance: euclidean
+    pretrained: true
+    dropout: 0.1
+  training:
+    max_epochs: 200
+    learning_rate: 0.001
+    scheduler: step
+```
+
 ## Implementation Files
 
 ### Code Locations
@@ -429,16 +512,18 @@ arch:
 | **V1** | [archs/v1/arch.py](../archs/v1/arch.py)<br>[archs/v1/lightning_module.py](../archs/v1/lightning_module.py)<br>[conf/arch/v1.yaml](../conf/arch/v1.yaml) |
 | **V2** | [archs/v2/arch.py](../archs/v2/arch.py)<br>[archs/v2/lightning_module.py](../archs/v2/lightning_module.py)<br>[archs/v2/augmentation.py](../archs/v2/augmentation.py)<br>[conf/arch/v2.yaml](../conf/arch/v2.yaml) |
 | **V3** | [archs/v3/arch.py](../archs/v3/arch.py)<br>[archs/v3/lightning_module.py](../archs/v3/lightning_module.py)<br>[conf/arch/v3.yaml](../conf/arch/v3.yaml) |
+| **V4** | [archs/v4/arch.py](../archs/v4/arch.py)<br>[archs/v4/lightning_module.py](../archs/v4/lightning_module.py)<br>[conf/arch/v4.yaml](../conf/arch/v4.yaml) |
 
 ## Related Pages
 
 - **[V1 Architecture](V1-Architecture)** - Detailed V1 explanation
 - **[V2 Architecture](V2-Architecture)** - Detailed V2 explanation
 - **[V3 Architecture](V3-Architecture)** - Detailed V3 explanation
+- **[V4 Architecture](V4-Architecture)** - Detailed V4 explanation
 - **[Training Guide](Training-Guide)** - How to train each architecture
 - **[Configuration](Configuration)** - Config parameters
 - **[Results](Results)** - Performance comparison
 
 ---
 
-*Choose the architecture that best fits your compute resources and performance requirements. V1 is a solid baseline, V2 offers best performance, and V3 explores transformer approaches.*
+*Choose the architecture that best fits your compute resources and performance requirements. V1 is a solid baseline, V2 offers best performance, V3 explores transformer approaches, and V4 leverages EfficientNet pretraining.*

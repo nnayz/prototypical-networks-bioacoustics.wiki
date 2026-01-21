@@ -10,7 +10,7 @@ This project tackles the challenge of sound event detection in bioacoustics usin
 
 - **🎯 Few-Shot Learning**: Learns from just 5 examples per species/call type
 - **🦜 Bioacoustic Focus**: Specialized for animal vocalizations (mammals and birds)
-- **🏗️ Multiple Architectures**: Three neural network architectures (V1, V2, V3) with different trade-offs
+- **🏗️ Multiple Architectures**: Four neural network architectures (V1, V2, V3, V4) with different trade-offs
 - **⚡ Efficient Pipeline**: Pre-computed features for fast training
 - **📊 Comprehensive Evaluation**: DCASE-compliant metrics (F1, Precision, Recall, PSDS)
 - **🔧 Flexible Configuration**: Hydra-based configuration system
@@ -80,10 +80,11 @@ The system uses **Prototypical Networks**, which learn an embedding space where 
 - **[Annotation Format](Annotation-Format)** - CSV format and parsing
 
 ### 🏗️ Architectures
-- **[Architecture Overview](Architecture-Overview)** - Comparison of V1, V2, V3
+- **[Architecture Overview](Architecture-Overview)** - Comparison of V1, V2, V3, V4
 - **[V1 Architecture](V1-Architecture)** - ResNet baseline
 - **[V2 Architecture](V2-Architecture)** - ResNet + Attention
 - **[V3 Architecture](V3-Architecture)** - Audio Spectrogram Transformer
+- **[V4 Architecture](V4-Architecture)** - EfficientNet-B1 encoder
 
 ### 🎓 Training & Evaluation
 - **[Training Guide](Training-Guide)** - How to train models

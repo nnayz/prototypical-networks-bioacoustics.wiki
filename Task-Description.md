@@ -101,13 +101,14 @@ We use a **subset of the DCASE 2024 Task 5 dataset**:
 
 ### Model Architecture
 
-We implement three neural network architectures:
+We implement four neural network architectures:
 
 | Architecture | Description | Best For |
 |--------------|-------------|----------|
 | **V1** | ResNet baseline | Small datasets, stability |
 | **V2** | ResNet + Attention + Augmentation | Better performance with more data |
 | **V3** | Audio Spectrogram Transformer | Complex patterns, long-range dependencies |
+| **V4** | EfficientNet-B1 encoder | Pretrained encoder, parameter efficiency |
 
 → **[Architecture Overview](Architecture-Overview)** for comparisons
 

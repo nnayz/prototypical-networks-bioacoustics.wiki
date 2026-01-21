@@ -39,6 +39,9 @@ g5 train v2 --exp-name v2_experiment
 
 # Train V3 (Transformer)
 g5 train v3 --exp-name v3_experiment
+
+# Train V4 (EfficientNet-B1)
+g5 train v4 --exp-name v4_experiment
 ```
 
 **Expected Output**:
@@ -95,6 +98,14 @@ arch.training.scheduler: cosine     # CosineAnnealingLR
 arch.training.warmup_epochs: 5      # V3 only
 ```
 
+**V4 Default** (same as V1):
+```yaml
+arch.training.learning_rate: 0.001  # Base LR
+arch.training.scheduler: step       # StepLR scheduler
+arch.training.scheduler_step_size: 10
+arch.training.scheduler_gamma: 0.65
+```
+
 **Tuning LR**:
 ```bash
 # Lower LR for stability
@@ -119,6 +130,7 @@ Number of training iterations:
 | V1 | 200 | 100-300 |
 | V2 | 50 | 30-100 |
 | V3 | 50 | 50-150 |
+| V4 | 200 | 100-300 |
 
 ```bash
 # Train V1 for fewer epochs (faster)
@@ -223,6 +235,41 @@ g5 train v3 --exp-name v3_best \
 # Use mean pooling instead of CLS token
 g5 train v3 --exp-name v3_mean \
     arch.model.pooling=mean
+```
+
+### Training V4 (EfficientNet-B1)
+
+**Best Practices**:
+- Train for 200 epochs (same as V1)
+- Use StepLR scheduler with γ=0.65
+- Use PCEN features (best V1 configuration)
+- Use CSV negative annotations
+- Monitor F-measure on validation set
+
+**Example**:
+```bash
+g5 train v4 --exp-name v4_best \
+    arch.training.max_epochs=200 \
+    arch.training.learning_rate=0.001 \
+    features.feature_types=pcen \
+    train_param.use_csv_neg_annotations=true \
+    train_param.k_way=15 \
+    checkpoint.monitor=val/fmeasure
+```
+
+**Expected Training Time**: ~2-3 hours on GPU
+
+**Note**: V4 outputs (checkpoints, MLflow runs) are stored in `/data/msc-proj/weights/` directory.
+
+**EfficientNet Variants**:
+```bash
+# Use EfficientNet-B0 (smaller, faster)
+g5 train v4 --exp-name v4_b0 \
+    arch.model.encoder_model_name=efficientnet-b0
+
+# Use EfficientNet-B2 (larger, more accurate)
+g5 train v4 --exp-name v4_b2 \
+    arch.model.encoder_model_name=efficientnet-b2
 ```
 
 ## Monitoring Training

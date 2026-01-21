@@ -6,7 +6,7 @@ This page presents performance results for the trained models on the validation 
 
 Experiments follow this naming pattern: `{arch}-{features}-[neg-contrast]-[neg-csv]-[monitor]`
 
-- **arch**: Architecture version (v1, v2)
+- **arch**: Architecture version (v1, v2, v3, v4)
 - **features**: Feature type (logmel, pcen)
 - **neg-contrast**: If present, negative contrast loss was used
 - **neg-csv**: If present, NEG annotations from CSV files were used instead of gap-based negative extraction
@@ -145,10 +145,12 @@ The CSV NEG annotations provide cleaner, more reliable negative samples compared
 
 | Architecture | Best F1 | Experiment | Notes |
 |-------------|---------|------------|-------|
-| **V1** | 40.49 | v1-logmel-f | Best performing |
+| **V1** | 48.93 | v1-pcen-neg-csv-kway-15-f | Best performing |
 | **V2** | 2.05 | v2-logmel-neg-contrast-f | Very poor performance |
+| **V3** | - | - | Not yet evaluated |
+| **V4** | - | - | Training in progress |
 
-**Finding**: V2 architecture shows significant training difficulties on this task and fails to achieve reasonable performance.
+**Finding**: V2 architecture shows significant training difficulties on this task and fails to achieve reasonable performance. V4 uses EfficientNet-B1 encoder with same training setup as best V1 configuration.
 
 ## Convergence Speed
 
