@@ -29,6 +29,7 @@
 * [V1: ResNet Baseline](V1-Architecture)
 * [V2: ResNet + Attention](V2-Architecture)
 * [V3: Audio Transformer](V3-Architecture)
+* [V4: EfficientNet-B1](V4-Architecture)
 
 ### Training & Evaluation
 * [Training Guide](Training-Guide)
